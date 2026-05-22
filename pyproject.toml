@@ -63,6 +63,7 @@ Download = "https://pypi.org/project/pandapower/#files"
 Changelog = "https://github.com/e2nIEE/pandapower/blob/develop/CHANGELOG.rst"
 
 [project.optional-dependencies]
+explain = []  # LLM diagnostic explanations (requires Ollama installed separately)
 docs = [
     "numpydoc~=1.9",
     "matplotlib~=3.10",
@@ -95,7 +96,7 @@ typing = [
     "pandera[mypy]~=0.26.1"
 ]
 
-all = ["pandapower[plotting,performance,fileio,converter,pgm,control]"]
+all = ["pandapower[plotting,performance,fileio,converter,pgm,control,explain]"]
 dev = ["pandapower[all,docs,test,typing,pandamodels,tutorials]"]
 # "shapely", "pyproj", "Pyogrio" are dependencies of geopandas and should be already available ("Fiona" got dropped)
 # "hashlib", "zlib", "base64" produce install problems, so they are not included
