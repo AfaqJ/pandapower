@@ -62,6 +62,9 @@ Issues = "https://www.github.com/e2nIEE/pandapower/issues"
 Download = "https://pypi.org/project/pandapower/#files"
 Changelog = "https://github.com/e2nIEE/pandapower/blob/develop/CHANGELOG.rst"
 
+[project.scripts]
+pandapower-explain = "pandapower.explain.cli:main"
+
 [project.optional-dependencies]
 explain = []  # LLM diagnostic explanations (requires Ollama installed separately)
 docs = [
@@ -122,6 +125,7 @@ exclude = [
     "*.jl",
     "*.csv"
 ]
+"pandapower.explain.knowledge.pack" = ["*.md"]
 
 [tool.pytest.ini_options]
 addopts = [

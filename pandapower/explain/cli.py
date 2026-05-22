@@ -67,7 +67,7 @@ def _print_help() -> None:
         "\n"
         "Setup:\n"
         "  1. Install Ollama: https://ollama.com/download\n"
-        "  2. Pull a model:   ollama pull llama3.2:3b\n"
+        "  2. Pull a model:   ollama pull llama3.1:8b\n"
         "  3. Start Ollama:   ollama serve\n"
         "  4. In your code:   import pandapower.explain; pandapower.explain.enable()"
     )

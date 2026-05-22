@@ -74,12 +74,17 @@ def uninstall() -> None:
 
 def _try_install_ipython_hook() -> None:
     """Register with IPython/Jupyter if running inside one."""
+    # `get_ipython` is only injected into IPython's own exec namespace, not into
+    # arbitrary imported modules — so we have to import it explicitly instead of
+    # calling it as a builtin. ImportError means IPython isn't installed; a
+    # None return means IPython is installed but we're not running inside it.
     try:
-        ip = get_ipython()  # noqa: F821 — injected by IPython at runtime
+        from IPython.core.getipython import get_ipython
+        ip = get_ipython()
         if ip is not None:
             ip.set_custom_exc((Exception,), _ipython_handler)
-    except NameError:
-        pass  # Not in IPython — that's fine.
+    except Exception:
+        pass
 
 
 def _ipython_handler(shell, etype, evalue, tb, tb_offset=None):
